@@ -60,9 +60,9 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-The **Group Expense Tracker API**, allows users to manage shared expenses and track group contributions to determine amounts owed between members. Groups represent collections of expenses within the API structure that link expenses to particular activities (eg trips or dinners) and groups of people. Each expense entry contains details about the amount spent, participant information, and expense category. The system automatically calculates balances to reflect who owes or who must be paid.
+The **Expense Tracker API**, allows users to manage shared expenses and track group contributions to determine amounts owed between members. Groups represent collections of expenses within the API structure that link expenses to particular activities (eg trips or dinners) and groups of people. Each expense entry contains details about the amount spent, participant information, and expense category. The system automatically calculates balances to reflect who owes or who must be paid.
 
-Through its **Group Expense Tracker API**, the system achieves both flexibility and modularity, enabling effortless integration between different ecosystem components. For example:
+Through its **Expense Tracker API**, the system achieves both flexibility and modularity, enabling effortless integration between different ecosystem components. For example:
 - The **user management service** provides authentication and profile management solutions, which support API access security.
 - Through its **"settle-up" feature**, the API allows users to record payments for settling or clearing outstanding balances.
 - The **reporting dashboard** can analyze API data to show group finance patterns as well as individual financial activities.
