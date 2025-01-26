@@ -121,10 +121,10 @@ Describe at least one client and one service that could use your Web API. You mu
 
 There will be one client and one auxiliary service consuming this API
 
-## Expense Manager Web Client
+### Expense Manager Web Client
 The web client will be the primary consumer of this API. It will have GUI to register and authenticate users, display their groups and group creation flow. It will have functions to add users to groups and add expenses inside the groups. It will display notifications regarding the expenses. User will be displayed a dashboard after logging in which will summarise their balances, expenses and spending statistics.
 
-## Budgeting Android App
+### Budgeting Android App
 A budgeting android app will utilise the data of our expense tracker API to incorporate data into its overall functionality. The budgeting app will ask the user to "connect" to the API using either OAuth or API key. Once connected, it will auto fetch data from the API at regular intervals and implement budgeting related operations on the data to provide useful features to the user.
 
 ---
@@ -148,33 +148,33 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 To understand and compare the functionality of the **Expense Tracker API**, a similar API with related features was identified: the **Splitwise API**.
 
-## **Splitwise API**
+### **Splitwise API**
 
 Users extensively employ the Splitwise API as their standard solution for tracking shared costs. The **Splitwise API** allows members to record their shared expenses and determine who owes how much to one another while automatically calculating balance distributions. The API includes functionalities that directly support the main features of the Group Expense Tracker API.
 
-### **Functionality Provided**
+#### **Functionality Provided**
 
-#### **1. Expense Management**
+##### **1. Expense Management**
 - Users can submit expenses requiring details such as the expense amount, sharing group, and an expense description.
 - Through corresponding endpoints, users can modify or eliminate expenses.
 
-#### **2. Balance Calculation**
+##### **2. Balance Calculation**
 - The system performs automatic group expense analysis to determine which members owe money to others.
 - The application provides a detailed breakdown of account balances for all members within each group.
 
-#### **3. Group Management**
+##### **3. Group Management**
 - Users can create and maintain groups to organize expenses for activities such as trips or events.
 - Groups allow multiple users to manage individual transaction lists separately.
 
-#### **4. Settle Debts**
+##### **4. Settle Debts**
 - Users can track mutual payments with other participants to clear financial balances.
 
-#### **5. Notifications**
+##### **5. Notifications**
 - The API sends notifications to users for expense updates and reminders to settle their balances.
 
 ---
 
-### **API Type**
+#### **API Type**
 
 The **Splitwise API** functions as a **CRUD REST API**. This classification is based on the following characteristics:
 - It implements REST principles by providing endpoints for managing resources like expenses and groups with **create, read, update, and delete** capabilities.
@@ -184,7 +184,7 @@ The **Splitwise API** functions as a **CRUD REST API**. This classification is b
 
 ---
 
-### **Example Client**
+#### **Example Client**
 
 The Splitwise API powers the **Splitwise Mobile App**, which functions across iOS and Android platforms. The app leverages the API to:
 - Allow users to input expenses in real-time as they occur.
@@ -194,7 +194,7 @@ The Splitwise API powers the **Splitwise Mobile App**, which functions across iO
 
 ---
 
-### **Comparison and Justification**
+#### **Comparison and Justification**
 
 The **Splitwise API** serves as the basis for the **Expense Tracker API**, offering comparable features such as expense tracking, balance assessment, and debt management. Analyzing the design of the Splitwise API helps in structuring robust endpoints and implementing functionalities essential for managing shared expenses in the Group Expense Tracker API.
 
