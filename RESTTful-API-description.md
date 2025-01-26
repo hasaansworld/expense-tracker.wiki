@@ -140,9 +140,6 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-
-# **Related Work**
-
 To understand and compare the functionality of the **Group Expense Tracker API**, a similar API with related features was identified: the **Splitwise API**.
 
 ## **Splitwise API**
