@@ -60,7 +60,18 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+## Overview
+
+Through the **Group Expense Tracker API**, users can manage shared expenses and track group contributions to determine financial balances between members. Events represent collections of expenses within the API structure that link expenses to particular activities, including trips or dinners. Each expense entry contains details about the amount spent, participant information, and expense category. The system automatically calculates balances to reflect who owes or who must be paid.
+
+As part of an extensive **financial collaboration platform**, this API foundation enables shared expense management capabilities. The group planning tool, operated by different software elements, utilizes this API to monitor expenses related to trips and events. Budget management applications can combine this API with other features to present all participant expenses through one unified display.
+
+Through its **Group Expense Tracker API**, the system achieves both flexibility and modularity, enabling effortless integration between different ecosystem components. For example:
+- The **user management service** provides authentication and profile management solutions, which support API access security.
+- Through its **"settle-up" feature**, the API enables payment integration with external gateways to allow users to make real-time transactions.
+- The **reporting dashboard** can analyze API data to show group finance patterns as well as individual financial activities.
+
+The API delivers shared expense features through its endpoints to handle user balance recording and management while enabling balance resolution among users, thus serving as an essential element for collaborative financial setups.
 
 ---
 
@@ -128,8 +139,61 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ---
 
 
+# **Related Work**
 
-:pencil2: *Write your text here*
+To understand and compare the functionality of the **Group Expense Tracker API**, a similar API with related features was identified: the **Splitwise API**.
+
+## **Splitwise API**
+
+Users extensively employ the Splitwise API as their standard solution for tracking shared costs. The **Splitwise API** allows members to record their shared expenses and determine who owes how much to one another while automatically calculating balance distributions. The API includes functionalities that directly support the main features of the Group Expense Tracker API.
+
+### **Functionality Provided**
+
+#### **1. Expense Management**
+- Users can submit expenses requiring details such as the expense amount, sharing group, and an expense description.
+- Through corresponding endpoints, users can modify or eliminate expenses.
+
+#### **2. Balance Calculation**
+- The system performs automatic group expense analysis to determine which members owe money to others.
+- The application provides a detailed breakdown of account balances for all members within each group.
+
+#### **3. Group Management**
+- Users can create and maintain groups to organize expenses for activities such as trips or events.
+- Groups allow multiple users to manage individual transaction lists separately.
+
+#### **4. Settle Debts**
+- Users can track mutual payments with other participants to clear financial balances.
+
+#### **5. Notifications**
+- The API sends notifications to users for expense updates and reminders to settle their balances.
+
+---
+
+### **API Type**
+
+The **Splitwise API** functions as a **CRUD REST API**. This classification is based on the following characteristics:
+- It implements REST principles by providing endpoints for managing resources like expenses and groups with **create, read, update, and delete** capabilities.
+- Users interact with resources using standard HTTP methods: `GET`, `POST`, `PUT`, and `DELETE`.
+- The API lacks hypermedia-driven capabilities, as it does not include embedded navigation links for resource transitions.
+- Resource-based CRUD operations define the API's core functionality, without any inclusion of RPC-style operations.
+
+---
+
+### **Example Client**
+
+The Splitwise API powers the **Splitwise Mobile App**, which functions across iOS and Android platforms. The app leverages the API to:
+- Allow users to input expenses in real-time as they occur.
+- Present individual and group financial data through account statements.
+- Enable users to settle debts via integrations with payment gateways like **PayPal** or **Venmo**.
+- Notify users with reminders about outstanding balances.
+
+---
+
+### **Comparison and Justification**
+
+The **Splitwise API** serves as the basis for the **Group Expense Tracker API**, offering comparable features such as expense tracking, balance assessment, and debt management. Analyzing the design of the Splitwise API helps in structuring robust endpoints and implementing functionalities essential for managing shared expenses in the Group Expense Tracker API.
+
+
 
 ---
 
