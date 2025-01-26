@@ -68,7 +68,7 @@ As part of an extensive **financial collaboration platform**, this API foundatio
 
 Through its **Group Expense Tracker API**, the system achieves both flexibility and modularity, enabling effortless integration between different ecosystem components. For example:
 - The **user management service** provides authentication and profile management solutions, which support API access security.
-- Through its **"settle-up" feature**, the API enables payment integration with external gateways to allow users to make real-time transactions.
+- Through its **"settle-up" feature**, the API allows users to record payments for settling or clearing outstanding balances.
 - The **reporting dashboard** can analyze API data to show group finance patterns as well as individual financial activities.
 
 The API delivers shared expense features through its endpoints to handle user balance recording and management while enabling balance resolution among users, thus serving as an essential element for collaborative financial setups.
