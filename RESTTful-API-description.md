@@ -120,9 +120,15 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+There will be one client and one auxiliary service consuming this API
 
+## Expense Manager Web Client
+The web client will be the primary consumer of this API. It will have GUI to register and authenticate users, display their groups and group creation flow. It will have functions to add users to groups and add expenses inside the groups. It will display notifications regarding the expenses. User will be displayed a dashboard after logging in which will summarise their balances, expenses and spending statistics.
 
+## Budgeting Android App
+A budgeting android app will utilise the data of our expense tracker API to incorporate data into its overall functionality. The budgeting app will ask the user to "connect" to the API using either OAuth or API key. Once connected, it will auto fetch data from the API at regular intervals and implement budgeting related operations on the data to provide useful features to the user.
+
+---
 
 ## Related work
 <details>
