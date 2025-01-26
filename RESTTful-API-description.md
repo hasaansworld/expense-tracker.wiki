@@ -65,7 +65,7 @@ The **Expense Tracker API**, allows users to manage shared expenses and track gr
 The **Expense Tracker API** allows both flexibility and modularity, enabling effortless integration between different ecosystem components. For example:
 - The API allows for multiple modes of **authentications and authorisation** such as login/signup and API keys.
 - The API provides **endpoints for simple actions** like "settle up" feature which allows users to record payments for settling or clearing outstanding balances.
-- The API provides **aggregation functions** for simplified reporting in dashboards.
+- The API provides **aggregation endpoints** for simplified reporting in dashboards.
 
 The API delivers outstanding utility in shared expense management for groups of people and simplifying balances and tracking.
 
