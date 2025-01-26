@@ -99,7 +99,8 @@ This section is important because it outlines the concepts that you will later i
 
 The expense tracker API has 3 primary concepts and then multiple related concepts. The first primary function is to create users. Users can then create groups. Each user can create multiple groups and each group has multiple users. Inside the groups, users can create expenses. Each expense is part of one group and involves multiple users. Expenses can be categorised into categories. Expense events like create, update and delete create notifications which are sent to all users involved in the expense. Each user also has balances that show how much they owe other users and how much they are owed (for example User X -15, User Y +20, User Z -4 would mean the user owes 15 to user X, 4 to user Z and is owed 20 by user Y). Inside each group users will have the option to "settle up" which would mean that they have paid their owed amount to another user and there balance with that user should be cleared to 0. The settle up command generates a special expense with a unique "expense_type".  Each group will also have the option to simplify debts which when turned on will simplify all balance calculations to determine the least amount of payments required to clear all balances (for example A owes B 10 and B owes C 10 would be simplified to A owes C 10). The main concepts and their relations are explained in the diagram below:
 
-![Expense Tracker API concepts and their relations](https://github.com/user-attachments/assets/8ac450f7-047e-4de8-a9fe-2c2cbc59649b)
+![Expense tracker API main concepts and relations](https://github.com/user-attachments/assets/3d965d72-8069-41bb-8526-3cee060504bd)
+
 
 ---
 
