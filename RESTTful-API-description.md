@@ -146,7 +146,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-To understand and compare the functionality of the **Group Expense Tracker API**, a similar API with related features was identified: the **Splitwise API**.
+To understand and compare the functionality of the **Expense Tracker API**, a similar API with related features was identified: the **Splitwise API**.
 
 ## **Splitwise API**
 
@@ -196,7 +196,7 @@ The Splitwise API powers the **Splitwise Mobile App**, which functions across iO
 
 ### **Comparison and Justification**
 
-The **Splitwise API** serves as the basis for the **Group Expense Tracker API**, offering comparable features such as expense tracking, balance assessment, and debt management. Analyzing the design of the Splitwise API helps in structuring robust endpoints and implementing functionalities essential for managing shared expenses in the Group Expense Tracker API.
+The **Splitwise API** serves as the basis for the **Expense Tracker API**, offering comparable features such as expense tracking, balance assessment, and debt management. Analyzing the design of the Splitwise API helps in structuring robust endpoints and implementing functionalities essential for managing shared expenses in the Group Expense Tracker API.
 
 
 
