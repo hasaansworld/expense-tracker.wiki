@@ -175,8 +175,9 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
  ## Entity Relationship Diagram (ERD)
 
 Below is the ERD for the **Expense Tracker API**, showing all entities, attributes, relationships, and cardinality.
+![Expense_Tracker_ERD](https://github.com/user-attachments/assets/4c815e02-c490-4d83-a4a1-096ce5951f58)
 
-![Expense Tracker ERD](sandbox:/mnt/data/expense_tracker_erd_final.png)
+
 
 ---
 
