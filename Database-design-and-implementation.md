@@ -85,7 +85,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ||||||| 
 ||||||| 
 ||||||| 
-
+---
 
 | **Name**        | **Type**       | **Restrictions**   | **Description**                           | **Characteristics** | **Links** |
 |:--------------:|:-------------:|:-----------------:|:-----------------------------------------:|:-------------------:|:---------:|
@@ -105,6 +105,30 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 | created_by | UUID          | Not Null          | User who created the group       | Foreign Key        | References users(id) |
 | created_at | TIMESTAMP     | Default NOW()     | Timestamp of group creation      | None               | None      |
 | updated_at | TIMESTAMP     | Default NOW()     | Timestamp of last update         | None               | None      |
+
+---
+| **Name**    | **Type**       | **Restrictions**   | **Description**                | **Characteristics** | **Links** |
+|:----------:|:-------------:|:-----------------:|:------------------------------:|:-------------------:|:---------:|
+| id        | UUID          | Not Null          | Unique identifier for group membership | Primary Key | None |
+| user_id   | UUID          | Not Null          | User in the group              | Foreign Key        | References users(id) |
+| group_id  | UUID          | Not Null          | Group associated with the user | Foreign Key        | References groups(id) |
+| role      | VARCHAR(50)   | Default 'member'  | Role of the user in the group  | None               | None |
+| joined_at | TIMESTAMP     | Default NOW()     | Timestamp when the user joined | None               | None |
+
+---
+| **Name**       | **Type**       | **Restrictions**    | **Description**           | **Characteristics** | **Links** |
+|:-------------:|:-------------:|:------------------:|:-------------------------:|:-------------------:|:---------:|
+| id           | UUID          | Not Null           | Unique identifier for each expense | Primary Key | None |
+| group_id     | UUID          | Not Null           | Group associated with the expense | Foreign Key | References groups(id) |
+| created_by   | UUID          | Not Null           | User who created the expense | Foreign Key | References users(id) |
+| amount       | NUMERIC(10,2) | Not Null, > 0      | Amount of the expense       | None               | None |
+| description  | TEXT          | Not Null           | Expense details             | None               | None |
+| category     | VARCHAR(100)  | Nullable           | Category of the expense     | None               | None |
+| expense_type | VARCHAR(50)   | Default 'regular'  | Type of expense (regular/settlement) | None | None |
+| created_at   | TIMESTAMP     | Default NOW()      | Timestamp of expense creation | None | None |
+| updated_at   | TIMESTAMP     | Default NOW()      | Timestamp of last update    | None | None |
+
+---
 
 ---
 
