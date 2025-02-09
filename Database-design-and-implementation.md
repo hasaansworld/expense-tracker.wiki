@@ -76,16 +76,28 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 </details>
 
 ---
+## Expense Tracker API - Database Overview
 
-:pencil2: *The table can have the following structure*
+The **Expense Tracker API** is designed to manage **shared expenses among multiple users in different groups**. It allows users to **create groups, add expenses, track balances, settle debts, and integrate payments via Stripe**.
+
+### Database Models
+Below is a summary of the primary models in the system:
+
+| **Model**            | **Description**  |
+|----------------------|-----------------|
+| **Users**           | Stores user account details, including authentication information. |
+| **Groups**          | Represents shared expense groups that users can create and join. |
+| **Group Members**   | Manages user participation in different groups. |
+| **Expenses**        | Stores expenses added within a group. |
+| **Expense Participants** | Tracks how each expense is divided among users. |
+| **Balances**        | Maintains what each user owes to another. |
+| **Settlements**     | Stores records of settled debts between users. |
+| **Payments**        | Handles third-party payments (e.g., Stripe transactions). |
+| **Notifications**   | Sends updates to users regarding expenses, payments, and settlements. |
+
 ---
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
----
+*Database Tables with Attributes and Relationships*
+
 *Users Table*
 | **Name**        | **Type**       | **Restrictions**   | **Description**                           | **Characteristics** | **Links** |
 |:--------------:|:-------------:|:-----------------:|:-----------------------------------------:|:-------------------:|:---------:|
