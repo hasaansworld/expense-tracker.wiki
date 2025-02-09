@@ -86,7 +86,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ||||||| 
 ||||||| 
 ---
-
+*Users Table*
 | **Name**        | **Type**       | **Restrictions**   | **Description**                           | **Characteristics** | **Links** |
 |:--------------:|:-------------:|:-----------------:|:-----------------------------------------:|:-------------------:|:---------:|
 | id            | UUID          | Not Null          | Unique identifier for each user          | Primary Key        | None      |
@@ -97,6 +97,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 | updated_at    | TIMESTAMP     | Default NOW()     | Timestamp of last update                 | None               | None      |
 
 ---
+*Groups Table*
 | **Name**     | **Type**       | **Restrictions**   | **Description**                 | **Characteristics** | **Links** |
 |:-----------:|:-------------:|:-----------------:|:-------------------------------:|:-------------------:|:---------:|
 | id         | UUID          | Not Null          | Unique identifier for each group | Primary Key        | None      |
@@ -107,6 +108,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 | updated_at | TIMESTAMP     | Default NOW()     | Timestamp of last update         | None               | None      |
 
 ---
+*Group Members Table*
 | **Name**    | **Type**       | **Restrictions**   | **Description**                | **Characteristics** | **Links** |
 |:----------:|:-------------:|:-----------------:|:------------------------------:|:-------------------:|:---------:|
 | id        | UUID          | Not Null          | Unique identifier for group membership | Primary Key | None |
@@ -116,6 +118,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 | joined_at | TIMESTAMP     | Default NOW()     | Timestamp when the user joined | None               | None |
 
 ---
+*Expenses Table*
 | **Name**       | **Type**       | **Restrictions**    | **Description**           | **Characteristics** | **Links** |
 |:-------------:|:-------------:|:------------------:|:-------------------------:|:-------------------:|:---------:|
 | id           | UUID          | Not Null           | Unique identifier for each expense | Primary Key | None |
