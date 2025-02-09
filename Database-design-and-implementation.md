@@ -86,8 +86,29 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ||||||| 
 ||||||| 
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
 
+| **Name**        | **Type**       | **Restrictions**   | **Description**                           | **Characteristics** | **Links** |
+|:--------------:|:-------------:|:-----------------:|:-----------------------------------------:|:-------------------:|:---------:|
+| id            | UUID          | Not Null          | Unique identifier for each user          | Primary Key        | None      |
+| name          | VARCHAR(255)  | Not Null          | User's full name                         | None               | None      |
+| email         | VARCHAR(255)  | Not Null, Unique  | User's email address                     | Unique             | None      |
+| password_hash | TEXT          | Not Null          | Hashed password for authentication       | None               | None      |
+| created_at    | TIMESTAMP     | Default NOW()     | Timestamp of user creation               | None               | None      |
+| updated_at    | TIMESTAMP     | Default NOW()     | Timestamp of last update                 | None               | None      |
+
+
+:pencil2: *Do not forget to include a diagram presenting the relations*
+---
+| **Name**     | **Type**       | **Restrictions**   | **Description**                 | **Characteristics** | **Links** |
+|:-----------:|:-------------:|:-----------------:|:-------------------------------:|:-------------------:|:---------:|
+| id         | UUID          | Not Null          | Unique identifier for each group | Primary Key        | None      |
+| name       | VARCHAR(255)  | Not Null          | Group name                       | None               | None      |
+| description| TEXT          | Nullable          | Description of the group         | None               | None      |
+| created_by | UUID          | Not Null          | User who created the group       | Foreign Key        | References users(id) |
+| created_at | TIMESTAMP     | Default NOW()     | Timestamp of group creation      | None               | None      |
+| updated_at | TIMESTAMP     | Default NOW()     | Timestamp of last update         | None               | None      |
+
+---
 ---
 
 ## Database implementation
