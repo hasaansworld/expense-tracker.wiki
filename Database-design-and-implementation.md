@@ -132,6 +132,42 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 | updated_at   | TIMESTAMP     | Default NOW()      | Timestamp of last update    | None | None |
 
 ---
+*Expense Participants Table*
+| **Name**      | **Type**       | **Restrictions**    | **Description**                 | **Characteristics** | **Links** |
+|:------------:|:-------------:|:------------------:|:------------------------------:|:-------------------:|:---------:|
+| id          | UUID          | Not Null           | Unique identifier for participant | Primary Key | None |
+| expense_id  | UUID          | Not Null           | Expense the user participated in | Foreign Key | References expenses(id) |
+| user_id     | UUID          | Not Null           | User involved in the expense    | Foreign Key | References users(id) |
+| share       | NUMERIC(10,2) | Not Null, >= 0     | Amount user is responsible for  | None | None |
+| paid        | NUMERIC(10,2) | Default 0, >= 0   | Amount user has already paid   | None | None |
+
+---
+*Balances Table*
+| **Name**    | **Type**       | **Restrictions**    | **Description**     | **Characteristics** | **Links** |
+|:----------:|:-------------:|:------------------:|:-------------------:|:-------------------:|:---------:|
+| id        | UUID          | Not Null           | Unique identifier for balance | Primary Key | None |
+| group_id  | UUID          | Not Null           | Group associated with balance | Foreign Key | References groups(id) |
+| user_id   | UUID          | Not Null           | User who owes money | Foreign Key | References users(id) |
+| owed_to   | UUID          | Not Null           | User who is owed money | Foreign Key | References users(id) |
+| amount    | NUMERIC(10,2) | Not Null, >= 0     | Amount owed | None | None |
+| created_at| TIMESTAMP     | Default NOW()      | Timestamp of balance entry | None | None |
+| updated_at| TIMESTAMP     | Default NOW()      | Timestamp of last update | None | None |
+
+---
+*Payments Table*
+| **Name**         | **Type**       | **Restrictions**    | **Description**        | **Characteristics** | **Links** |
+|:---------------:|:-------------:|:------------------:|:----------------------:|:-------------------:|:---------:|
+| id             | UUID          | Not Null           | Unique identifier for payment | Primary Key | None |
+| group_id       | UUID          | Not Null           | Group where payment occurred | Foreign Key | References groups(id) |
+| payer_id       | UUID          | Not Null           | User who made the payment | Foreign Key | References users(id) |
+| receiver_id    | UUID          | Not Null           | User who received the payment | Foreign Key | References users(id) |
+| amount         | NUMERIC(10,2) | Not Null, > 0      | Amount paid | None | None |
+| stripe_transaction_id | VARCHAR(255) | Unique, Nullable | Stripe transaction ID | None | None |
+| stripe_payment_intent_id | VARCHAR(255) | Unique, Nullable | Stripe payment intent ID | None | None |
+| payment_method | VARCHAR(50)   | Nullable           | Payment method (card, bank transfer) | None | None |
+| status        | VARCHAR(20)   | Default 'pending'  | Payment status | None | None |
+| created_at    | TIMESTAMP     | Default NOW()      | Timestamp of payment | None | None |
+| updated_at    | TIMESTAMP     | Default NOW()      | Timestamp of last update | None | None |
 
 ---
 
