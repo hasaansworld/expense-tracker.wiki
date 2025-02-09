@@ -171,7 +171,6 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
  ## Entity Relationship Diagram (ERD)
 
 Below is the ERD for the **Expense Tracker API**, showing all entities, attributes, relationships, and cardinality.
