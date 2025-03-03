@@ -229,8 +229,8 @@ Below is the ERD for the **Expense Tracker API**, showing all entities, attribut
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|ERD First Draft|Aqib Ilyas|3 hours| 
+|Database Design|Hassan Sultan|4.5 hours| 
+|Database Implementation|Hasaan Ahmed|2.5 hours| 
+|Database Population and Test Scripts|Hassan Abdullah|3 hours| 
 |||| 
