@@ -215,7 +215,7 @@ Write a short description of your JSON schemas, including key decision making fo
 ---
 The API uses JSON schemas to validate incoming data before processing requests. Each model has a `get_schema()` method that defines validation rules, making the approach consistent across the application. Here's a breakdown of the schemas and validation decisions:
 
-## User Schema
+#### User Schema
 ```python
 {
     "type": "object",
@@ -232,7 +232,7 @@ The API uses JSON schemas to validate incoming data before processing requests. 
 - **Email format validation**: Uses JSON Schema's built-in email format validation
 - **No length restrictions**: Keeps the schema simple while relying on database constraints for additional validation
 
-## Group Schema
+#### Group Schema
 ```python
 {
     "type": "object",
@@ -244,7 +244,7 @@ The API uses JSON schemas to validate incoming data before processing requests. 
 - **Only name required**: Description is optional for flexibility
 - **Minimal validation**: Keeps group creation simple with just the essential field
 
-## Expense Schema
+#### Expense Schema
 ```python
 {
     "type": "object",
@@ -260,7 +260,7 @@ The API uses JSON schemas to validate incoming data before processing requests. 
 - **Description required**: Forces users to document what the expense was for
 - **Category optional**: Allows flexibility in categorization
 
-## ExpenseParticipant Schema
+#### ExpenseParticipant Schema
 ```python
 {
     "type": "object",
