@@ -158,7 +158,7 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+The API follows REST principles effectively. For **addressability**, each resource has a clear URL, like `/users/{user_id}` and `/groups/{group_id}/expenses`, making resources directly accessible by their unique identifiers. The API offers a **uniform interface** by using standard HTTP methods consistently - GET retrieves resources (like fetching all users with `GET /users`), POST creates new resources (such as adding a group member with `POST /groups/{group_id}/members`), PUT updates existing ones (like modifying user details with `PUT /users/{user_id}`), and DELETE removes resources (such as removing expenses with `DELETE /expenses/{expense_id}`). **Statelessness** is maintained because each request contains all necessary information to process it. For example, authentication is handled via API keys in each request rather than server-side sessions, and the `require_api_key` decorator validates authorization for each protected operation independently. This design makes the API predictable, scalable, and easy to use.
 
 ---
 
