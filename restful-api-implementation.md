@@ -454,9 +454,9 @@ We use an API key-based authentication system where each key is associated with 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Resource Endpoints|Hasaan Ahmed|32 hours| 
+|Endpoint Design|Aqib Ilyas|6 hours| 
+|Testing|Hassan Sultan|8 hours| 
+|Formatting|Hassan Abdullah|5 hours| 
 
 
