@@ -54,10 +54,17 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+| Resource name | Resource URL | Resource description | Supported Methods | Implemented |
+|---------------|--------------|----------------------|-------------------|-------------|
+| UserCollection | `/users` | Collection of User objects | GET, POST | ✅ |
+| UserItem | `/users/{user_id}` | Individual User object | GET, PUT, DELETE | ✅ |
+| GroupCollection | `/groups` | Collection of Group objects | GET, POST | ✅ |
+| GroupItem | `/groups/{group_id}` | Individual Group object | GET, PUT, DELETE | ✅ |
+| GroupMemberCollection | `/groups/{group_id}/members` | Collection of GroupMember objects in a group | GET, POST | ✅ |
+| GroupMemberItem | `/groups/{group_id}/members/{user_id}` | Individual GroupMember object | DELETE | ✅ |
+| ExpenseCollection | `/groups/{group_id}/expenses` | Collection of Expense objects in a group | GET, POST | ✅ |
+| ExpenseItem | `/expenses/{expense_id}` | Individual Expense object | GET, PUT, DELETE | ✅ |
+| ExpenseParticipantCollection | `/expenses/{expense_id}/participants` | Collection of ExpenseParticipant objects in an expense | GET | ✅ |
 
 ---
 
