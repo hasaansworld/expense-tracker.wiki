@@ -293,7 +293,125 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+The API implements caching for read operations (GET methods) to improve performance and reduce database load. Here's a breakdown of the caching decisions for each endpoint:
+
+#### UserCollection.get
+```python
+@cache.cached(timeout=60)
+def get(self):
+    """Get all users"""
+```
+
+- **Cache duration: 60 seconds**
+- **Rationale**: User data changes less frequently than expense or group data. A longer cache time (1 minute) provides better performance without significant staleness risk.
+- **Manual clearing**: Cache is cleared when users are created, updated, or deleted.
+
+#### UserItem.get
+```python
+@cache.cached(timeout=60)
+def get(self, user):
+    """Get user details"""
+```
+
+- **Cache duration: 60 seconds**
+- **Rationale**: Individual user data changes infrequently, so a longer cache time is appropriate.
+- **Manual clearing**: Cache is cleared when the specific user is updated or deleted.
+
+#### GroupCollection.get
+```python
+@cache.cached(timeout=30)
+def get(self):
+    """Get all groups"""
+```
+
+- **Cache duration: 30 seconds**
+- **Rationale**: Groups change more frequently than users but less than expenses. A moderate cache duration balances performance and data freshness.
+- **Manual clearing**: Cache is cleared when groups are created, updated, or deleted.
+
+#### GroupItem.get
+```python
+@cache.cached(timeout=30)
+def get(self, group):
+    """Get group details"""
+```
+
+- **Cache duration: 30 seconds**
+- **Rationale**: Same as for group collection - moderate cache duration balances performance with freshness.
+- **Manual clearing**: Cache is cleared when the specific group is updated or deleted.
+
+#### GroupMemberCollection.get
+```python
+@cache.cached(timeout=30)
+def get(self, group):
+    """Get all members of a group"""
+```
+
+- **Cache duration: 30 seconds**
+- **Rationale**: Group membership changes occasionally but not frequently. 30 seconds provides good performance while ensuring membership changes propagate within a reasonable time.
+- **Manual clearing**: Cache is cleared when members are added or removed from the group.
+
+#### ExpenseCollection.get
+```python
+@cache.cached(timeout=30)
+def get(self, group):
+    """Get all expenses in a group"""
+```
+
+- **Cache duration: 30 seconds**
+- **Rationale**: Expenses may be added frequently in active groups, but 30 seconds is a reasonable compromise between performance and data freshness.
+- **Manual clearing**: Cache is cleared when expenses are created, updated, or deleted in the group.
+
+#### ExpenseItem.get
+```python
+@cache.cached(timeout=30)
+def get(self, expense):
+    """Get expense details"""
+```
+
+- **Cache duration: 30 seconds**
+- **Rationale**: Individual expense details may be updated as participants pay their shares. A 30-second cache ensures moderate freshness.
+- **Manual clearing**: Cache is cleared when the specific expense is updated or deleted.
+
+#### ExpenseParticipantCollection.get
+```python
+@cache.cached(timeout=30)
+def get(self, expense):
+    """Get all participants in an expense"""
+```
+
+- **Cache duration: 30 seconds**
+- **Rationale**: Participant data might change as people pay their shares, so a moderate cache time is appropriate.
+- **Manual clearing**: Cache is cleared when the expense or its participants are updated or deleted.
+
+#### Manual Cache Clearing
+
+The API implements manual cache clearing in the following scenarios:
+
+1. **Create operations**: When a new resource is created, the collection cache is invalidated
+   ```python
+   cache.delete("users")  # After creating a user
+   ```
+
+2. **Update operations**: When a resource is updated, both the specific resource cache and related collection caches are cleared
+   ```python
+   cache.delete(f"users/{user.uuid}")  # Clear specific user cache
+   cache.delete("users")  # Clear users collection cache
+   ```
+
+3. **Delete operations**: Similar to updates, both specific and collection caches are cleared
+   ```python
+   cache.delete(f"expenses/{expense.uuid}")  # Clear specific expense cache
+   cache.delete(f"groups/{expense.group.uuid}/expenses")  # Clear group's expenses collection
+   ```
+
+4. **Relationship changes**: When relationships change, related caches are cleared
+   ```python
+   # When adding a member to a group
+   cache.delete(f"groups/{group.uuid}/members")
+   cache.delete(f"groups/{group.uuid}")
+   ```
+
+This approach ensures that cached data remains fresh enough for typical usage patterns while significantly reducing database load for read-heavy operations.
 
 ---
 
