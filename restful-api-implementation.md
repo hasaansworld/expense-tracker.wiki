@@ -132,7 +132,7 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+Writing tests with 90%+ code coverage was a challenge. The most common challenge we ran into was getting the correct flask_app context for tests to run against. The most common errors we caught using testing were missing input validations and logical errors in the business logic. Input validation was fixed by writing json schemas for models and validating input against that schema.
 
 ---
 
