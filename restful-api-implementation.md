@@ -428,7 +428,27 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+We use an API key-based authentication system where each key is associated with a specific user. Keys are transmitted via the `X-API-Key` HTTP header and only their SHA-256 hashes are stored in the database.
+
+#### Authentication Requirements by Resource
+
+| Resource | GET | POST | PUT | DELETE |
+|----------|-----|------|-----|--------|
+| UserCollection | Public | Public | - | - |
+| UserItem | Public | - | Auth (self) | Auth (self) |
+| GroupCollection | Public | Auth | - | - |
+| GroupItem | Public | - | Auth (admin) | Auth (admin) |
+| GroupMemberCollection | Public | Auth (admin) | - | - |
+| GroupMemberItem | - | - | - | Auth (self/admin) |
+| ExpenseCollection | Public | Auth (members) | - | - |
+| ExpenseItem | Public | - | Auth (creator) | Auth (creator/admin) |
+| ExpenseParticipantCollection | Public | - | - | - |
+
+#### Key Authentication Decisions
+
+- All operations require authentication to prevent unauthorized changes
+- Role-based restrictions enforce group admin privileges and creator ownership
+- Users can only modify their own account data
 
 ---
 
