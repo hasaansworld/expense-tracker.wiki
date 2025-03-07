@@ -187,7 +187,17 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+The Expense Tracker API uses custom URL converters to change URL parameters into database objects automatically. This makes our code cleaner and easier to maintain.
+
+When a user makes a request to `/users/abc-123`, the UserConverter finds the user with UUID "abc-123" in the database. If found, it passes the complete User object to our handler method. If not found, it returns a 404 error right away.
+
+All our URL parameters use converters. For example, `/users/{user_id}` uses UserConverter to find users by UUID, `/groups/{group_id}` uses GroupConverter to find groups, and `/expenses/{expense_id}` uses ExpenseConverter to find expenses.
+
+This approach has some great benefits. It removes duplicate code since we don't have to look up objects in each handler method. It also makes error handling consistent. If a resource doesn't exist, a 404 error happens in the converter instead of having different error handling in various places.
+
+There are some downsides too. Each converter runs a database query, which could affect performance. The URL routing becomes tied to our database models, creating tighter coupling. And the automatic conversion might confuse new developers who aren't familiar with this pattern.
+
+Overall, we chose to use converters for all parameters because they make our resource code cleaner, ensure resources exist before running handler code, provide consistent 404 errors, and let us work directly with objects rather than just IDs.
 
 ---
 
