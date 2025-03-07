@@ -213,8 +213,70 @@ Write a short description of your JSON schemas, including key decision making fo
 </details>
 
 ---
+The API uses JSON schemas to validate incoming data before processing requests. Each model has a `get_schema()` method that defines validation rules, making the approach consistent across the application. Here's a breakdown of the schemas and validation decisions:
 
-:pencil2: *Write your text here*
+## User Schema
+```python
+{
+    "type": "object",
+    "required": ["name", "email", "password_hash"],
+    "properties": {
+        "name": {"type": "string"},
+        "email": {"type": "string", "format": "email"},
+        "password_hash": {"type": "string"},
+    },
+}
+```
+
+- **All fields required**: Name, email, and password are essential for user creation
+- **Email format validation**: Uses JSON Schema's built-in email format validation
+- **No length restrictions**: Keeps the schema simple while relying on database constraints for additional validation
+
+## Group Schema
+```python
+{
+    "type": "object",
+    "required": ["name"],
+    "properties": {"name": {"type": "string"}},
+}
+```
+
+- **Only name required**: Description is optional for flexibility
+- **Minimal validation**: Keeps group creation simple with just the essential field
+
+## Expense Schema
+```python
+{
+    "type": "object",
+    "required": ["amount", "description"],
+    "properties": {
+        "amount": {"type": "number", "minimum": 0},
+        "description": {"type": "string"},
+    },
+}
+```
+
+- **Amount validation**: Ensures positive numbers only with `minimum: 0`
+- **Description required**: Forces users to document what the expense was for
+- **Category optional**: Allows flexibility in categorization
+
+## ExpenseParticipant Schema
+```python
+{
+    "type": "object",
+    "required": ["user_id", "share"],
+    "properties": {
+        "user_id": {"type": "string"},
+        "share": {"type": "number", "minimum": 0},
+    },
+}
+```
+
+- **User ID and share required**: These are the minimum needed fields
+- **Positive share values**: Prevents negative contributions with `minimum: 0`
+- **Paid amount optional**: Allows tracking who has paid their share separately
+
+The schemas focus on essential validations while keeping the design simple. We've chosen to validate only what's necessary at the API level, with additional constraints enforced by the database models. This approach balances flexibility with data integrity and provides clear error messages when validation fails.
 
 ---
 
