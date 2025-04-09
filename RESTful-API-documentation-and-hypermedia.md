@@ -63,6 +63,12 @@ Include a state diagram of your application, with all the application states. Ea
 
 :pencil2: *Draw here your state machine diagram*
 
+This diagram illustrates the application states in our RESTful API. Each resource represents an application state, and transitions between them are navigable via hypermedia controls included in the `_links` attribute of each resource representation.
+
+Transitions are based on actual implemented functionality in our codebase (`GET`, `POST`, `PUT`, `DELETE`) and follow REST principles.
+
+![Hypermedia State Diagram](https://github.com/user-attachments/assets/7536534c-f0fa-422b-bd19-adb3ffc8282b)
+
 ---
 ## Hypermedia implementation 
 
@@ -123,6 +129,35 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
+
+
+### Overview
+
+We implemented functional testing using `pytest` to ensure that:
+
+- All supported methods (`GET`, `POST`, `PUT`, `DELETE`) behave as expected
+- Responses include correct `_links` and reflect current resource state
+- Invalid input and unauthorized access are properly handled
+
+### Key Tests
+
+- Create, update, delete expenses and groups
+- Follow hypermedia from group to expense to participants
+- Handle missing fields (e.g., description) with `400 Bad Request`
+- Confirm invalid routes return `404 Not Found`
+- Ensure protected methods require API key
+
+### Errors Detected and Solved
+
+| Issue | Cause | Fix |
+|-------|-------|-----|
+| 500 Internal Error | Missing key in request body | Added field validation |
+| 405 Method Not Allowed | Wrong HTTP method | Defined allowed methods explicitly |
+| 404 Not Found | Nonexistent resource ID | Error handling implemented |
+
+All test cases include comments and are located in `/tests`. Scripts for generating sample data are included via the `flask testgen` CLI command.
+
+
 ---
 ## Justification on Hypermedia Implementation
 
@@ -139,6 +174,32 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 ---
 
 :pencil2: <em>Write your text here </em>
+
+### Media Type
+
+- Media type: `application/json`
+- Reasoning: Widely supported, readable, and consistent with JSON APIs. No need for HAL, Siren, or other formal formats due to project scope.
+
+### Link Relations
+
+Our API includes manually embedded `_links` with custom and standard relations:
+
+| Relation | Used In | Purpose |
+|----------|---------|---------|
+| self | All resources | Canonical reference |
+| update | Users, Groups, Expenses | Modify the resource |
+| delete | Users, Groups, Expenses | Remove the resource |
+| group | Expenses, Participants | Navigate to parent group |
+| expenses | Groups | Retrieve group expenses |
+| members | Groups | Retrieve group members |
+| participants | Expenses | Retrieve people involved in expense |
+
+We use no `_embedded` fields. All navigation is done via `_links`.
+
+### Connectedness
+
+The API is fully connected using hypermedia. Every top-level resource includes links to related sub-resources and possible state transitions. A client can dynamically traverse from group to expense to participants without hardcoding any URL paths.
+
 
 
 ---
@@ -180,12 +241,13 @@ For all resources you must cover:
 :pencil2: <em>Put the link to your API documentation here</em>
 
 
+[View Swagger/OpenAPI Documentation](https://github.com/hasaansworld/expense-tracker/blob/api-fix/docs/expense_tracker_openapi.yaml)
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+| **Task**                           | **Student**                  | **Estimated time** |
+|:----------------------------------:|:-----------------------------:|:------------------:|
+| Hypermedia implementation & design | Hassan Abdullah              | 6 hours            |
+| API testing & functional coverage  | Aqib Ilyas                   | 5.5 hours          |
+| Swagger/OpenAPI documentation      | Muhammad Hassan Sultan       | 5 hours            |
+| State diagram and wiki integration | Hasaan Ahmed                 | 6 hours          |
