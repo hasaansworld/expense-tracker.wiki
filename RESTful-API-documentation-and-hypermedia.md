@@ -55,6 +55,7 @@ Include a state diagram of your application, with all the application states. Ea
 
 ![state_transition](https://github.com/user-attachments/assets/5e143a1a-987e-4b59-b1b4-73a8486e6daa)
 
+![state_transition](https://user-images.githubusercontent.com/125902349/318353248-29ecfa20-14f9-4ac1-b3e5-ec58f4633d23.png)
 
 
 </bloquote>
