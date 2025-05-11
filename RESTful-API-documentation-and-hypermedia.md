@@ -53,9 +53,8 @@ You can get a maximum of 15 points after completing this section. More detailed 
 <bloquote>
 Include a state diagram of your application, with all the application states. Each resource must be an application state. Describe also the state transitions. To build this diagram you should reuse the diagram created in DL1. You can use online tools such as <a href="https://www.draw.io/">draw.io or <a href="https://www.lucidchart.com/">lucidchart</a> to create the diagrams. You have an example in the following image
 
-![state_transition](https://github.com/user-attachments/assets/5e143a1a-987e-4b59-b1b4-73a8486e6daa)
+![state_transition](https://github.com/user-attachments/assets/5e143a1a-987e-4b59-b1b4-73a8486e6daa.png)
 
-![state_transition](https://user-images.githubusercontent.com/125902349/318353248-29ecfa20-14f9-4ac1-b3e5-ec58f4633d23.png)
 
 
 </bloquote>
