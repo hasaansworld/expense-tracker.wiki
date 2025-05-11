@@ -53,11 +53,9 @@ You can get a maximum of 15 points after completing this section. More detailed 
 <bloquote>
 Include a state diagram of your application, with all the application states. Each resource must be an application state. Describe also the state transitions. To build this diagram you should reuse the diagram created in DL1. You can use online tools such as <a href="https://www.draw.io/">draw.io or <a href="https://www.lucidchart.com/">lucidchart</a> to create the diagrams. You have an example in the following image
 
-<img src="https://github.com/user-attachments/assets/83cec273-7437-441c-9abe-fadac56bdae0" alt="state_transition" width="600"/>
+<img src="https://github.com/user-attachments/assets/5e143a1a-987e-4b59-b1b4-73a8486e6daa" alt="state_transition" width="600"/>
 
-![WhatsApp Image 2025-05-12 at 00 02 29](https://github.com/user-attachments/assets/c7a56fdd-7b47-46ea-b28b-2285f50e1258)
 
-![WhatsApp Image 2025-05-12 at 00 02 29](https://github.com/user-attachments/assets/83cec273-7437-441c-9abe-fadac56bdae0)
 
 
 </bloquote>
@@ -72,7 +70,7 @@ This diagram illustrates the application states in our RESTful API. Each resourc
 
 Transitions are based on actual implemented functionality in our codebase (`GET`, `POST`, `PUT`, `DELETE`) and follow REST principles.
 
-![Hypermedia State Diagram](https://github.com/user-attachments/assets/7536534c-f0fa-422b-bd19-adb3ffc8282b)
+![Hypermedia State Diagram](https://github.com/user-attachments/assets/c9fe06e1-a80a-456f-a29e-af1c1260fd7d)
 
 ---
 ## Hypermedia implementation 
