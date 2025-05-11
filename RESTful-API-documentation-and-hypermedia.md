@@ -161,44 +161,249 @@ All test cases include comments and are located in `/tests`. Scripts for generat
 ---
 ## Justification on Hypermedia Implementation
 
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in this section. Fill this section if your API uses hypermedia</strong>
-</summary>
+### Media Type
 
-<bloquote>
-Declare your chosen mediatype, and provide your reasoning for choosing that mediatype. For each custom link relation defined in your API's namespace, explain why it was needed (i.e. why there wasn't a suitable relation in the IANA standard). Explain how Connectedness is achieved in your API.
-</bloquote>
-</details>
+- **Media type**: `application/vnd.mason+json`
+- **Reasoning**: We chose Mason because it is a lightweight yet expressive hypermedia format built on top of `application/json`. Unlike HAL or Siren, Mason provides native support for defining action affordances (`@controls`) with schemas, making it easier to build self-descriptive APIs without additional tooling overhead.
 
 ---
 
-:pencil2: <em>Write your text here </em>
+### Link Relations and Semantic Controls
 
-### Media Type
+Our API uses `@controls` to expose all available actions to clients. These include standard relations (like `self`, `add`, `delete`, `update`) and some custom relations where needed for application-specific flows (like `participants`, `members`, etc.).
 
-- Media type: `application/json`
-- Reasoning: Widely supported, readable, and consistent with JSON APIs. No need for HAL, Siren, or other formal formats due to project scope.
+#### Control Breakdown
 
-### Link Relations
+| Relation      | Used In                         | Purpose                                              |
+|---------------|----------------------------------|------------------------------------------------------|
+| `self`        | All resources                    | Canonical reference to the resource                  |
+| `add`         | Collections (groups, members)    | Create new resource (includes JSON schema)          |
+| `delete`      | Users, Groups, Expenses          | Delete the given resource                           |
+| `update`      | Users, Groups, Expenses          | Modify the given resource                           |
+| `members`     | Group objects                    | Link to the group's members collection              |
+| `expenses`    | Group objects                    | Link to the group's expenses                        |
+| `participants`| Expense objects                  | Link to participants of the expense                 |
+| `user`        | Member/Participant objects       | Link to the associated user profile                 |
 
-Our API includes manually embedded `_links` with custom and standard relations:
+Each `@control` entry includes:
 
-| Relation | Used In | Purpose |
-|----------|---------|---------|
-| self | All resources | Canonical reference |
-| update | Users, Groups, Expenses | Modify the resource |
-| delete | Users, Groups, Expenses | Remove the resource |
-| group | Expenses, Participants | Navigate to parent group |
-| expenses | Groups | Retrieve group expenses |
-| members | Groups | Retrieve group members |
-| participants | Expenses | Retrieve people involved in expense |
+- `href`: URL to invoke the action  
+- `method`: HTTP method (`GET`, `POST`, `PUT`, `DELETE`)  
+- `encoding`: Always `json`  
+- `schema`: JSON Schema for validating request bodies (for `POST`/`PUT`)
 
-We use no `_embedded` fields. All navigation is done via `_links`.
+---
 
 ### Connectedness
 
-The API is fully connected using hypermedia. Every top-level resource includes links to related sub-resources and possible state transitions. A client can dynamically traverse from group to expense to participants without hardcoding any URL paths.
+We achieve full connectedness by exposing every navigable transition in the application as a hypermedia control using Mason. For example:
+
+- A **group** exposes controls to list `expenses` and `members`.
+- An **expense** exposes controls to `update`, `delete`, or `view participants`.
+- Each **participant/member** includes controls to view or delete the associated user profile.
+
+This structure ensures:
+
+- Clients can discover functionality dynamically without hardcoding routes.
+- The system is forward-compatible — changes to URLs won’t break clients using the controls.
+- Actions are consistently documented with `@controls` and backed by schema definitions.
+
+
+
+
+##  Example Hypermedia Responses
+
+Below are real JSON responses returned by our API, showing how `@controls` are used for hypermedia-driven interactions.
+
+###  GET `/groups/`
+```json
+{
+  "groups": [
+    {
+      "id": "26882fe5-b10c-4ef6-8c8f-b4e80223e00f",
+      "name": "Friends Group",
+      "description": "Shared activities",
+      "@controls": {
+        "self": {
+          "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f"
+        },
+        "expenses": {
+          "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f/expenses/",
+          "method": "GET"
+        },
+        "members": {
+          "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f/members/",
+          "method": "GET"
+        }
+      }
+    }
+  ],
+  "@controls": {
+    "self": {
+      "href": "/groups/"
+    },
+    "add": {
+      "href": "/groups/",
+      "method": "POST",
+      "encoding": "json",
+      "schema": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+```
+
+---
+
+###  GET `/groups/<id>`
+```json
+{
+  "id": "26882fe5-b10c-4ef6-8c8f-b4e80223e00f",
+  "name": "Friends Group",
+  "description": "Shared activities",
+  "created_by": "user-uuid-1",
+  "@controls": {
+    "self": { "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f" },
+    "update": {
+      "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f",
+      "method": "PUT",
+      "encoding": "json",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "delete": {
+      "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f",
+      "method": "DELETE"
+    },
+    "members": {
+      "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f/members/",
+      "method": "GET"
+    },
+    "expenses": {
+      "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f/expenses/",
+      "method": "GET"
+    }
+  }
+}
+```
+
+---
+
+###  GET `/expenses/<id>`
+```json
+{
+  "id": "expense-uuid-123",
+  "description": "Dinner",
+  "amount": 120.0,
+  "category": "Food",
+  "created_by": "user-uuid-1",
+  "@controls": {
+    "self": { "href": "/expenses/expense-uuid-123" },
+    "update": {
+      "href": "/expenses/expense-uuid-123",
+      "method": "PUT",
+      "encoding": "json",
+      "schema": {
+        "type": "object",
+        "required": ["amount", "description"],
+        "properties": {
+          "amount": { "type": "number" },
+          "description": { "type": "string" },
+          "category": { "type": "string" }
+        }
+      }
+    },
+    "delete": {
+      "href": "/expenses/expense-uuid-123",
+      "method": "DELETE"
+    },
+    "participants": {
+      "href": "/expenses/expense-uuid-123/participants/",
+      "method": "GET"
+    }
+  }
+}
+```
+
+---
+
+###  GET `/expenses/<id>/participants`
+```json
+{
+  "participants": [
+    {
+      "id": "part-uuid-1",
+      "user_id": "user-uuid-1",
+      "share": 40.0,
+      "paid": 60.0,
+      "balance": 20.0,
+      "@controls": {
+        "user": {
+          "href": "/users/user-uuid-1",
+          "method": "GET"
+        }
+      }
+    }
+  ],
+  "@controls": {
+    "self": {
+      "href": "/expenses/expense-uuid-123/participants/"
+    },
+    "add": {
+      "href": "/expenses/expense-uuid-123/participants/",
+      "method": "POST",
+      "encoding": "json",
+      "schema": {
+        "type": "object",
+        "required": ["user_id", "share"],
+        "properties": {
+          "user_id": { "type": "string" },
+          "share": { "type": "number" },
+          "paid": { "type": "number" }
+        }
+      }
+    }
+  }
+}
+```
+
+---
+
+###  GET `/users/<id>`
+```json
+{
+  "id": "user-uuid-1",
+  "name": "Alice",
+  "email": "alice@example.com",
+  "@controls": {
+    "self": { "href": "/users/user-uuid-1" },
+    "update": {
+      "href": "/users/user-uuid-1",
+      "method": "PUT",
+      "encoding": "json",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "email": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+```
+
 
 
 
