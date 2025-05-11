@@ -261,7 +261,7 @@ Below are real JSON responses returned by our API, showing how `@controls` are u
 
 ---
 
-###  GET `/groups/<id>`
+###  GET `/groups/<group:group>`
 ```json
 {
   "id": "26882fe5-b10c-4ef6-8c8f-b4e80223e00f",
@@ -300,7 +300,7 @@ Below are real JSON responses returned by our API, showing how `@controls` are u
 
 ---
 
-###  GET `/expenses/<id>`
+###  GET `/expenses/<expense:expense>`
 ```json
 {
   "id": "expense-uuid-123",
@@ -336,9 +336,10 @@ Below are real JSON responses returned by our API, showing how `@controls` are u
 }
 ```
 
+
 ---
 
-###  GET `/expenses/<id>/participants`
+###  GET `/expenses/<expense:expense>/participants/`
 ```json
 {
   "participants": [
@@ -380,7 +381,7 @@ Below are real JSON responses returned by our API, showing how `@controls` are u
 
 ---
 
-###  GET `/users/<id>`
+###  GET `/users/<user:user>`
 ```json
 {
   "id": "user-uuid-1",
@@ -403,8 +404,55 @@ Below are real JSON responses returned by our API, showing how `@controls` are u
   }
 }
 ```
+---
 
+ ### GET /groups/<group_uuid>/members/
 
+ ```json
+{
+  "members": [
+    {
+      "id": "a575b1a0-fa5a-46e3-9e64-d82a61677aeb",
+      "user_id": "a1159d9d-910f-46fe-9d73-d8e692a03b16",
+      "group_id": "26882fe5-b10c-4ef6-8c8f-b4e80223e00f",
+      "role": "admin",
+      "joined_at": "2025-05-10T11:01:51.801722",
+      "user_name": "Alice",
+      "@controls": {
+        "self": {
+          "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f/members/a1159d9d-910f-46fe-9d73-d8e692a03b16"
+        },
+        "delete": {
+          "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f/members/a1159d9d-910f-46fe-9d73-d8e692a03b16",
+          "method": "DELETE"
+        },
+        "user": {
+          "href": "/users/a1159d9d-910f-46fe-9d73-d8e692a03b16",
+          "method": "GET"
+        }
+      }
+    }
+  ],
+  "@controls": {
+    "self": {
+      "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f/members/"
+    },
+    "add": {
+      "href": "/groups/26882fe5-b10c-4ef6-8c8f-b4e80223e00f/members/",
+      "method": "POST",
+      "encoding": "json",
+      "schema": {
+        "type": "object",
+        "required": ["user_id"],
+        "properties": {
+          "user_id": { "type": "string" },
+          "role": { "type": "string" }
+        }
+      }
+    }
+  }
+}
+```
 
 
 ---
