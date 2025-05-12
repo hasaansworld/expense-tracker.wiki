@@ -142,6 +142,7 @@ Make sincere comments about the course. How this course could be improved? What 
 :pencil2: write here
 ### Hassan Abdullah
 :pencil2: write here
+
 ---
 
 ## Resources allocation
