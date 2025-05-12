@@ -304,8 +304,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Client Development|Aqib Ilyas|12 hours| 
+|Diagrams and Client Design|Hassan Sultan|6 hours| 
+|Bug Fixes and Documentation Updates|Hassan Abdullah|8 hours| 
+|Deployment on CSC VM|Hasaan Ahmed|15 hours| 
