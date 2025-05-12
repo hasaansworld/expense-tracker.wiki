@@ -45,7 +45,7 @@ There are a lot of missing features in the API itself and the client
 ### Login API
 There's only a POST endpoint for `Users` collection which the client uses for signup but there's no endpoint for login. 
 ### Fix Access Control
-Some endpoints need to be updated to show correct or relevant data with correct access permissions. Currently the groups endpoint returns all groups.
+Some endpoints need to be updated to show correct or relevant data with correct access permissions. Currently the groups endpoint returns all groups instead of only the groups the user has created or joined. Similarly, anybody can add anybody to a group without their permission. Some sort of acceptance mechanism should be added.
 ### Calculations on the backend
 At the present the calculations are being done on the client side but they should be moved to the backend so that same logic can be called by multiple clients
 ### Fix caching
