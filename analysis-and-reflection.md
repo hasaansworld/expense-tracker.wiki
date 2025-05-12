@@ -124,8 +124,7 @@ The course was well-structured and provided a solid foundation in RESTful API de
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Reflection and Feedback|Hasaan Ahmed|2 hours| 
+|Reflection and Feedback|Aqib Ilyas|2 hours| 
+|Reflection and Feedback|Hassan Sultan|2 hours| 
+|Reflection and Feedback|Hassan Abdullah|2 hours| 
