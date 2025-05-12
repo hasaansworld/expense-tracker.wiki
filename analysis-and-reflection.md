@@ -58,7 +58,9 @@ Explain how you would improve your RESTful API and your client application. Try 
 ### Aqib Ilyas
 :pencil2: write here
 ### Hassan Sultan
-:pencil2: write here
+## Future Work
+Based on my work in the database design and model schemas, a key improvement I would make to the RESTful API would be to ensure more efficient handling of complex relationships between entities. Implementing advanced indexing strategies and optimizing the query performance would help reduce response times for resource-heavy requests. Additionally, improving the API’s scalability by considering sharding or partitioning strategies for large data sets would be important as the user base grows. For the client application, enhancing the state management system would provide a more responsive user experience, especially when interacting with large volumes of data. This improvement is needed to maintain both the API and client application’s performance as they scale.
+
 ### Hassan Abdullah
 :pencil2: write here
 ## Future Work
@@ -99,7 +101,8 @@ Discuss in this section the things that you would have done differently if you s
 ### Aqib Ilyas
 :pencil2: write here
 ### Hassan Sultan
-:pencil2: write here
+## Lessons Learnt
+Reflecting on my work across the database design, models schemas, API implementation, and documentation, I learned the importance of clear communication and collaboration within a team. If I started the project again after completing the course, I would have focused on better defining the API's edge cases earlier in the process. I would have also placed more emphasis on writing comprehensive unit and integration tests as the project evolved, particularly in areas where complex data flows or external integrations were involved. Additionally, given my involvement in helping the team with testing, I would suggest introducing more automated testing practices earlier on to catch bugs more effectively during the development cycle.
 ### Hassan Abdullah
 :pencil2: write here
 ## Lessons Learnt
@@ -137,7 +140,8 @@ Comment where you encountered the main difficulties while doing your project wor
 ### Aqib Ilyas
 :pencil2: write here
 ### Hassan Sultan
-:pencil2: write here
+## Comments about the project
+The most challenging aspect of the project was ensuring the database design was scalable and maintained data integrity while developing the model schemas. In parallel, I helped the team with the API implementation, which posed its own challenges in ensuring seamless integration between the backend and frontend, especially around handling edge cases in data requests. While optimizing performance and ensuring comprehensive API documentation was critical, it was the testing phase that I found most rewarding as I could see the immediate impact of my contributions. Helping different team members with various tasks across the course allowed me to gain a deeper understanding of the project and resolve many of these challenges.
 ### Hassan Abdullah
 :pencil2: write here
 ## Comments about the project
@@ -173,7 +177,8 @@ Make sincere comments about the course. How this course could be improved? What 
 ### Aqib Ilyas
 :pencil2: write here
 ### Hassan Sultan
-:pencil2: write here
+## Comments about the course
+The course was well-structured and provided a solid foundation in RESTful API development, hypermedia concepts, and documentation standards. The logical progression of topics made it easy to understand and apply new concepts in our project. The experience with tools like Swagger for API documentation and pytest for testing, was especially valuable. Overall, the course was informative, practical, and helped build confidence in applying these concepts to future projects.
 ### Hassan Abdullah
 :pencil2: write here
 ## Comments about the course
