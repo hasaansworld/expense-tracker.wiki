@@ -68,12 +68,24 @@ The course was great, a bit strict but that's fine. I am not sure if hypermedia 
 # Aqib Ilyas
 
 ## Future Work
+The application can be considered as an MVP for a Saas product.
+
+### Improvements
+- The client could be made into a mobile app for easier installation and usage.
+- The mobile app could be launched on the App Store or the Google Play Store for distribution.
+- Payment plans could be added using the Stripe API for monetization and revenue generation.
+- The APIs could be deployed on some Cloud, such as AWS, with its servers and databases.
 
 ## Lessons Learnt
+There was a lot to learn about project architecture and how to develop the production-scale application. The programming was easy, as I have already developed APIs using Python, but this project helped me grasp a good understanding of using databases, schema design, and the use of hypermedia. 
 
 ## Comments about the project
+The project was big as we had to design multiple tables, but the concepts were similar. We could have stuck to a very small project with only 1 or 2 features to learn and practice all the concepts taught in this course, which would have saved us time.
 
 ## Comments about the course
+The course taught all the major concepts used in web development with hands-on work. The separation of sections and how each section builds up over the previous one was amazing. 
+
+For someone new to development, this course would make them ready to take on big projects, and for those with some experience already, they could learn a lot about planning and structuring the project and documenting it.
 ---
 # Hassan Abdullah
 
