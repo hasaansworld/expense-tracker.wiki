@@ -102,6 +102,7 @@ The course was very well structured and provided a solid foundation for understa
 The hands-on approach, combined with the clear project milestones, helped reinforce practical skills. The introduction to tools like Swagger for API documentation and pytest for automated testing was especially useful.
 
 Overall, this has been a very positive experience. The content was relevant, the instructions were clear, and the workload was manageable. I feel more confident in applying these concepts in future projects.
+
 ---
 # Hassan Sultan
 
@@ -115,6 +116,7 @@ Reflecting on my work across the database design, models schemas, API implementa
 The most challenging aspect of the project was ensuring the database design was scalable and maintained data integrity while developing the model schemas. In parallel, I helped the team with the API implementation, which posed its own challenges in ensuring seamless integration between the backend and frontend, especially around handling edge cases in data requests. While optimizing performance and ensuring comprehensive API documentation was critical, it was the testing phase that I found most rewarding as I could see the immediate impact of my contributions. Helping different team members with various tasks across the course allowed me to gain a deeper understanding of the project and resolve many of these challenges.
 
 The course was well-structured and provided a solid foundation in RESTful API development, hypermedia concepts, and documentation standards. The logical progression of topics made it easy to understand and apply new concepts in our project. The experience with tools like Swagger for API documentation and pytest for testing, was especially valuable. Overall, the course was informative, practical, and helped build confidence in applying these concepts to future projects.
+
 ---
 
 
