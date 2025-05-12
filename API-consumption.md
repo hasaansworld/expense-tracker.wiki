@@ -130,7 +130,6 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ### Endpoints
 
-<html><head></head><body>
 Use Case | HTTP Method | Endpoint | Description
 -- | -- | -- | --
 Registration | POST | /api/users/ | Create a new user account
@@ -145,8 +144,6 @@ Delete Group | DELETE | /api/groups/<group_id> | Remove a group from the system
 Add Members | POST | /api/groups/<group_id>/members/ | Add new members to a group
 Create Expenses | POST | /api/groups/<group_id>/expenses/ | Create a new expense in a group
   | POST | /api/expenses/<expense_id>/participants/ | Add participants to an expense
-
-</body></html>
 
 
 ---
