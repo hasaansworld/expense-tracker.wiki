@@ -59,7 +59,16 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+Expense Tracker allows users to create groups and add expenses that can be split among group members. The app aims to simplify financial management between friends, roommates, or any group that shares expenses. Users can easily track who paid for what and know exactly how much each person owes.
+The goal of this application is to eliminate the confusion and frustration of manual expense tracking by providing a digital solution where users can clearly see their financial obligations within a group. This helps avoid awkward money conversations and ensures everyone pays their fair share.
+
+### Features
+- User registration
+- Creation and deletion of expense groups
+- Addition of members to existing groups
+- Recording of expenses with details such as amount, description, and payer
+- Calculation of how expenses should be split between group members
+- Storage and retrieval of group and expense data
 
 ---
 
