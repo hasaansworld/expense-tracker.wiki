@@ -246,6 +246,90 @@ Please refer to the arrows in the diagram above to understand screen workflow.
 | **NGINX**        | Web server that handles HTTP requests, serves static files, and acts as a reverse proxy to forward dynamic requests to Gunicorn |               |
 | **CSC Pouta**    | Cloud platform providing the virtual machine environment where the application is hosted |
 
+### Use of Application Server
+The Expense Tracker application is running on Gunicorn (Green Unicorn), a Python WSGI HTTP server specifically designed for UNIX systems.
+#### Justification for choosing Gunicorn:
+
+- Designed specifically for Python web applications
+- Supports multiple worker processes for improved performance and concurrency
+- Lightweight and efficient memory usage
+- Compatible with WSGI-compliant applications like Flask
+- Industry standard for deploying Python web applications in production
+
+#### Configuration:
+
+- Number of workers is configured through environment variables (`GUNICORN_WORKERS=3`)
+- Worker processes run under the restricted "expenses" system user for security
+- Application is started using a dedicated shell script that activates the virtual environment
+
+### Monitor and Control System
+The application uses Supervisor as the process control system to:
+
+- Automatically start the Gunicorn server when the system boots
+- Restart the application if it crashes
+- Manage application logs
+- Run the application with the appropriate user permissions
+
+Supervisor is configured with the following settings:
+
+- Automatic restart of the application if it fails
+- Log redirection to dedicated log files
+- Process runs as the "expenses" user rather than root for enhanced security
+
+### Web Server
+The API is served through `NGINX`, a high-performance web server that:
+
+- Handles incoming HTTP requests on port 80
+- Serves static files directly for improved performance
+- Acts as a reverse proxy, forwarding dynamic requests to Gunicorn
+- Provides protection against common web vulnerabilities
+- Handles connection buffering and optimization
+
+NGINX is configured with:
+
+- Default server settings to prevent host spoofing
+- Proper headers for proxied requests
+- Connection timeouts
+- Client request size limits
+- Static file serving configuration
+
+### VM
+The application is deployed on a dedicated CSC Pouta Virtual Machine with:
+
+- A dedicated system user `expenses` with restricted permissions
+- Proper file ownership and permissions to enhance security
+- Isolated Python virtual environment
+- Dedicated application directory structure at `/opt/expenses/`
+- Properly configured firewall rules allowing only necessary ports
+
+### Deployment in the Cloud
+The Expense Tracker API is successfully deployed in the CSC Pouta cloud environment and:
+
+- Is accessible through a public IP address
+- Follows security best practices for cloud deployments
+- Utilizes CSC Pouta's infrastructure for hosting the virtual machine
+
+### Security Considerations
+
+- Application runs under a dedicated system user "expenses" with minimal privileges
+- File permissions are set to restrict access to sensitive files
+- NGINX acts as a security layer between the internet and the application
+- Web server protects against common HTTP-based attacks
+- Logs are properly managed and stored for monitoring and debugging
+
+### Maintenance Procedures
+To update the application:
+
+- Pull the latest code with the "expenses" user
+- Install any new dependencies in the virtual environment
+- Restart the Gunicorn process using Supervisor
+- Monitor logs for any errors or issues
+
+To monitor the application:
+
+- Check Supervisor status: `sudo supervisorctl status`
+- View application logs in `/opt/expenses/logs/`
+- Monitor NGINX logs for HTTP-related issues
 
 ---
 
