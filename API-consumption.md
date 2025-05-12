@@ -141,7 +141,7 @@ View One Group | GET | /api/groups/<group_id> | Get details of a specific group
   | GET | /api/expenses/<expense_id>/participants/ | List all participants in an expense
 Delete Group | DELETE | /api/groups/<group_id> | Remove a group from the system
 Add Members | POST | /api/groups/<group_id>/members/ | Add new members to a group
-  | GET | /api/users/ | Get all users to add as new group members
+  | GET | /api/users/ | Get all users to add as new group members
 Create Expenses | POST | /api/groups/<group_id>/expenses/ | Create a new expense in a group
   | POST | /api/expenses/<expense_id>/participants/ | Add participants to an expense
 
