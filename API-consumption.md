@@ -164,8 +164,9 @@ Draw a diagram of the client layout. Students can use any software they want to 
 </details>
 
 ---
+![UI layout](https://github.com/user-attachments/assets/97cb606d-c2f0-46d4-99ca-5be18bff2472)
 
-:pencil2: *Add your diagrams here*
+
 
 ---
 
@@ -185,7 +186,7 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Add your diagrams here*
+Please refer to the arrows in the diagram above to understand screen workflow.
 
 ## Client implementation
 
