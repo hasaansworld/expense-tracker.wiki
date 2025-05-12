@@ -244,7 +244,7 @@ Please refer to the arrows in the diagram above to understand screen workflow.
 | **Gunicorn**     | Application server that serves the Flask application with multiple worker processes for better performance and concurrency |
 | **Supervisor**   | Process control system that monitors and automatically restarts the Gunicorn application server if it crashes |
 | **NGINX**        | Web server that handles HTTP requests, serves static files, and acts as a reverse proxy to forward dynamic requests to Gunicorn |               |
-| ** SQLite** | A file based database for storing application data
+| **SQLite** | A file based database for storing application data
 | **CSC Pouta**    | Cloud platform providing the virtual machine environment where the application is hosted |
 
 ### Use of Application Server
