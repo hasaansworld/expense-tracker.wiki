@@ -41,12 +41,29 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 # Hasaan Ahmed
 
 ## Future Work
+There are a lot of missing features in the API itself and the client
+### Login API
+There's only a POST endpoint for `Users` collection which the client uses for signup but there's no endpoint for login. 
+### Fix Access Control
+Some endpoints need to be updated to show correct or relevant data with correct access permissions. Currently the groups endpoint returns all groups.
+### Calculations on the backend
+At the present the calculations are being done on the client side but they should be moved to the backend so that same logic can be called by multiple clients
+### Fix caching
+Caching is experiencing some issues which need to be fixed. A better solution would be to use a dedicated in-memory cache like Redis.
+### Other clients
+The application is most suitable for phones so mobile clients should be developed.
 
 ## Lessons Learnt
+This project taught me valuable lessons on how to organise a big project for good collaboration. I learned about hypermedia which was a completely new concept for me even though I had significant experience writing APIs before. I also learned a few things about TLS and RabbitMQ through the exercise. There were numerous other small learnings throughout the course. Overall, I am glad that I had the opportunity to take this course.
 
 ## Comments about the project
+The project ran into scope issues in the end. It should have been a smaller project to focus more on learning the concepts rather than doing the same thing over and over again for 15 endpoints. If the project was more lean we could have done a better job in every milestone, presenting higher quality work. In the end many things remained unfinished and not how we envisioned it in the beginning.
 
 ## Comments about the course
+The course was great, a bit strict but that's fine. I am not sure if hypermedia should have been made a big deal since I haven't yet seen in my professional life but maybe it's a thing in big organizations or European ones. I am not qualified to speak on it though. I have some suggestions for improvement of the course:
+- If groups need some file over email it should already be sent over email to all the groups through some automated script so they don't have to wait for it. 
+- The 2-4 hour waiting for generating certificate thing for exercise 4 was weird and not at all what you would do in real life. The exercise on building an API client should be simpler because nothing is achieved by making it harder for the students in this way.
+- Exercises can sometimes be too long to follow. I think some improvement can be made in how they are structured so that students don't get overwhelmed by the sheer amount of text they have to read through.
 ---
 # Aqib Ilyas
 
