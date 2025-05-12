@@ -247,7 +247,7 @@ Please refer to the arrows in the diagram above to understand screen workflow.
 | **CSC Pouta**    | Cloud platform providing the virtual machine environment where the application is hosted |
 
 ### Use of Application Server
-The Expense Tracker application is running on Gunicorn (Green Unicorn), a Python WSGI HTTP server specifically designed for UNIX systems.
+The Expense Tracker application is running on `**Gunicorn**` (Green Unicorn), a Python WSGI HTTP server specifically designed for UNIX systems.
 #### Justification for choosing Gunicorn:
 
 - Designed specifically for Python web applications
@@ -263,7 +263,7 @@ The Expense Tracker application is running on Gunicorn (Green Unicorn), a Python
 - Application is started using a dedicated shell script that activates the virtual environment
 
 ### Monitor and Control System
-The application uses Supervisor as the process control system to:
+The application uses `**Supervisor**` as the process control system to:
 
 - Automatically start the Gunicorn server when the system boots
 - Restart the application if it crashes
@@ -277,7 +277,7 @@ Supervisor is configured with the following settings:
 - Process runs as the "expenses" user rather than root for enhanced security
 
 ### Web Server
-The API is served through `NGINX`, a high-performance web server that:
+The API is served through `**NGINX**`, a high-performance web server that:
 
 - Handles incoming HTTP requests on port 80
 - Serves static files directly for improved performance
