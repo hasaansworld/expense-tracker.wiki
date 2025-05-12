@@ -87,9 +87,48 @@ Provide a use case diagram of your application. For each case, specify which is 
 </details>
 
 ---
+### Use Case Diagram
+![Use case diagram](https://github.com/user-attachments/assets/449d81a8-1dbf-43b4-a480-e2985e029c66)
 
+### Explanation
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
+1. Registration
+- Allows a user to create a new account in the system
+- Entry point for new users
+- Connected directly to the User actor
+
+2. View All Groups
+- Displays a list of all expense groups the user belongs to
+- Connected directly to the User actor
+- Serves as a central navigation hub for group management
+
+3. Create New Group
+- Allows users to establish a new expense-sharing group
+- Connected directly to the User actor
+- Includes functionality to set up "View One Group"
+
+4. View One Group
+- Shows detailed information about a specific group
+- This is a central use case with multiple relationships
+- Can be accessed via extension from "View All Groups"
+- Includes several other use cases as part of its functionality
+
+5. Add Members
+- Functionality to invite/add users to a group
+- Included by both "Create New Group" and "View One Group"
+- Adding members is a mandatory part of group management
+
+6. Create Expenses
+- Allows recording new expenses within a group
+- Connected directly to the User actor
+- Has a bidirectional relationship with "View One Group"
+- Extended from "View One Group" (can be initiated from group view)
+
+7. Delete Group
+- Provides functionality to remove a group from the system
+- Extends "View One Group" as an optional action
+
+### Endpoints
 
 ---
 
