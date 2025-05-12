@@ -230,8 +230,8 @@ Please refer to the arrows in the diagram above to understand screen workflow.
 ## Architecture Diagram
 
 ---
+<img width="597" alt="Screenshot 2025-05-13 at 12 48 38 AM" src="https://github.com/user-attachments/assets/1bd379a0-3028-479b-93ac-e3461dde5bb6" />
 
-:pencil2: *Put your diagram here*
 
 ---
 
@@ -244,6 +244,7 @@ Please refer to the arrows in the diagram above to understand screen workflow.
 | **Gunicorn**     | Application server that serves the Flask application with multiple worker processes for better performance and concurrency |
 | **Supervisor**   | Process control system that monitors and automatically restarts the Gunicorn application server if it crashes |
 | **NGINX**        | Web server that handles HTTP requests, serves static files, and acts as a reverse proxy to forward dynamic requests to Gunicorn |               |
+| ** SQLite** | A file based database for storing application data
 | **CSC Pouta**    | Cloud platform providing the virtual machine environment where the application is hosted |
 
 ### Use of Application Server
