@@ -153,8 +153,8 @@ Draw the screen workflow of your client (which are the possible screens that you
 </details>
 
 ---
+![Screen flow](https://github.com/user-attachments/assets/542a74c0-3dbb-4c35-8fef-2478e6fa7d23)
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
 
 ---
 
