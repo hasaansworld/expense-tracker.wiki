@@ -53,9 +53,14 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
-
-
-:pencil2: *Write here your text*
+### Hasaan Ahmed
+:pencil2: write here
+### Aqib Ilyas
+:pencil2: write here
+### Hassan Sultan
+:pencil2: write here
+### Hassan Abdullah
+:pencil2: write here
 
 ---
 
@@ -74,8 +79,14 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-
-:pencil2: *Write here your text*
+### Hasaan Ahmed
+:pencil2: write here
+### Aqib Ilyas
+:pencil2: write here
+### Hassan Sultan
+:pencil2: write here
+### Hassan Abdullah
+:pencil2: write here
 ---
 
 
@@ -95,7 +106,15 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+
+### Hasaan Ahmed
+:pencil2: write here
+### Aqib Ilyas
+:pencil2: write here
+### Hassan Sultan
+:pencil2: write here
+### Hassan Abdullah
+:pencil2: write here
 
 ---
 
@@ -115,7 +134,14 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+### Hasaan Ahmed
+:pencil2: write here
+### Aqib Ilyas
+:pencil2: write here
+### Hassan Sultan
+:pencil2: write here
+### Hassan Abdullah
+:pencil2: write here
 ---
 
 ## Resources allocation
