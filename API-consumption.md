@@ -130,20 +130,23 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ### Endpoints
 
+<html><head></head><body>
 Use Case | HTTP Method | Endpoint | Description
 -- | -- | -- | --
 Registration | POST | /api/users/ | Create a new user account
-User Profile | GET | /api/users/ | Retrieve user information
+User Profile | GET | /api/users/<user_id> | Retrieve user information
 View All Groups | GET | /api/groups/ | List all groups the user belongs to
 Create New Group | POST | /api/groups/ | Create a new expense group
 View One Group | GET | /api/groups/<group_id> | Get details of a specific group
+  | GET | /api/groups/<group_id>/members/ | List all members in a specific group
+  | GET | /api/groups/<group_id>/expenses/ | List all expenses for a specific group
+  | GET | /api/expenses/<expense_id>/participants/ | List all participants in an expense
 Delete Group | DELETE | /api/groups/<group_id> | Remove a group from the system
-View Group Members | GET | /api/groups/<group_id>/members/ | List all members in a specific group
 Add Members | POST | /api/groups/<group_id>/members/ | Add new members to a group
-View Group Expenses | GET | /api/groups/<group_id>/expenses/ | List all expenses for a specific group
 Create Expenses | POST | /api/groups/<group_id>/expenses/ | Create a new expense in a group
-View Expense Participants | GET | /api/expenses/<expense_id>/participants/ | List all participants in an expense
-Add Expense Participants | POST | /api/expenses/<expense_id>/participants/ | Add participants to an expense
+  | POST | /api/expenses/<expense_id>/participants/ | Add participants to an expense
+
+</body></html>
 
 
 ---
